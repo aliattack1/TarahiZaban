@@ -1,3 +1,6 @@
+from _ast import operator
+
+
 class Expression:
     def __init__(self, expression):
         self.expression = expression
@@ -23,6 +26,12 @@ class Expression:
 
     def token_organizer(self):
         organized_tokens = []
+        last_number_token = None
+        for token in self.classified_tokens:
+            pass
+
+
+
 
 
 
