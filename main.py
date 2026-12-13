@@ -23,23 +23,39 @@ class Expression:
 
     def token_organizer(self):
         organized_tokens = []
-        last_number_token = None
-        last_operator_token = None
 
-        for i in range(1, 4):
-            print(i)
-            for token in self.classified_tokens:
-                print(last_number_token, last_operator_token)
-                if type(token) == Number:
-                    if last_operator_token is None or last_operator_token.order != i or last_number_token is None:
-                        last_number_token = token
-                    else:
-                        tmp = Operation(last_number_token, last_operator_token, token)
-                        organized_tokens.append(tmp)
 
-                elif type(token) == Operator:
-                    last_operator_token = token
-        self.organized_tokens = organized_tokens
+        for i in range(3, 0, -1):
+            action = True
+            index = 0
+            while action:
+                action = False
+
+                token = self.classified_tokens[index]
+                if type(token) is type(Operator('+')):
+                    if token.order == i:
+                        prenum = self.classified_tokens[index - 1]
+                        postnum = self.classified_tokens[index + 1]
+                        operation = Operation(prenum, token, postnum)
+                        organized_tokens += self.classified_tokens[:index-1]
+                        organized_tokens.append(operation)
+                        organized_tokens += self.classified_tokens[index+2:]
+                        self.classified_tokens = organized_tokens
+                        organized_tokens = []
+                        action = True
+                        index =-1
+                index = index + 1
+
+                if index < len(self.classified_tokens):
+                    action = True
+                else:
+                    index = 0
+        self.organized_tokens = self.classified_tokens
+
+
+
+
+
 
 
 
@@ -64,12 +80,11 @@ class Number(Token):
     def __init__(self, number):
         super().__init__("number")
         self.number = number
-    def __repr__(self):
-        return str(self.number)
 
 
-class Operation:
+class Operation(Number):
     def __init__(self, firstooperand, operator, secondooperand):
+        Token.__init__(self, "operation")
         self.firstoperand = firstooperand
         self.operator = operator
         self.secondooperand = secondooperand
@@ -108,18 +123,6 @@ class Operation:
     def functionmapper(self, firstoperator, operator, secondooperand):
         mapper = {"+":self.add, "-":self.sub, "*":self.mul, "/":self.div, "^":self.pow}
         return mapper[operator](firstoperator, secondooperand)
-
-
-
-
-
-
-
-
-
-
-
-
 
 commonexps = {"+":"PLUS", "-":"MINUS", "*":"MULTIPLY", "/":"DIVIDE", "^":"POWER"}
 
