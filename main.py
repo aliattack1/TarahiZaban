@@ -26,30 +26,57 @@ class Expression:
 
 
         for i in range(3, 0, -1):
-            action = True
-            index = 0
-            while action:
-                action = False
+            if i == 3:
+                action = True
+                index = len(self.classified_tokens) - 1
+                while action:
+                    action = False
 
-                token = self.classified_tokens[index]
-                if type(token) is type(Operator('+')):
-                    if token.order == i:
-                        prenum = self.classified_tokens[index - 1]
-                        postnum = self.classified_tokens[index + 1]
-                        operation = Operation(prenum, token, postnum)
-                        organized_tokens += self.classified_tokens[:index-1]
-                        organized_tokens.append(operation)
-                        organized_tokens += self.classified_tokens[index+2:]
-                        self.classified_tokens = organized_tokens
-                        organized_tokens = []
+                    token = self.classified_tokens[index]
+                    if type(token) is type(Operator('+')):
+                        if token.order == i:
+                            prenum = self.classified_tokens[index - 1]
+                            postnum = self.classified_tokens[index + 1]
+                            operation = Operation(prenum, token, postnum)
+                            organized_tokens += self.classified_tokens[:index - 1]
+                            organized_tokens.append(operation)
+                            organized_tokens += self.classified_tokens[index + 2:]
+                            self.classified_tokens = organized_tokens
+                            organized_tokens = []
+                            action = True
+                            index = len(self.classified_tokens)
+                    index = index - 1
+
+                    if index > 0:
                         action = True
-                        index =-1
-                index = index + 1
+                    else:
+                        index = len(self.classified_tokens) - 1
 
-                if index < len(self.classified_tokens):
-                    action = True
-                else:
-                    index = 0
+            else:
+                action = True
+                index = 0
+                while action:
+                    action = False
+
+                    token = self.classified_tokens[index]
+                    if type(token) is type(Operator('+')):
+                        if token.order == i:
+                            prenum = self.classified_tokens[index - 1]
+                            postnum = self.classified_tokens[index + 1]
+                            operation = Operation(prenum, token, postnum)
+                            organized_tokens += self.classified_tokens[:index-1]
+                            organized_tokens.append(operation)
+                            organized_tokens += self.classified_tokens[index+2:]
+                            self.classified_tokens = organized_tokens
+                            organized_tokens = []
+                            action = True
+                            index =-1
+                    index = index + 1
+
+                    if index < len(self.classified_tokens):
+                        action = True
+                    else:
+                        index = 0
         self.organized_tokens = self.classified_tokens
 
 
@@ -95,7 +122,15 @@ class Operation(Number):
             self.firstoperand = self.firstoperand.res()
         if type(self.secondooperand) == type(Operation(1,'+', 1)):
             self.secondooperand = self.secondooperand.res()
-        return self.functionmapper(self.firstoperand, self.operator, self.secondooperand)
+        if not type(self.firstoperand) == type(1.1):
+            self.firstoperand = self.firstoperand.number
+        if not type(self.secondooperand) == type(1.1):
+            self.secondooperand = self.secondooperand.number
+
+        print(self.firstoperand, self.operator, self.secondooperand)
+        result = self.functionmapper(self.firstoperand, self.operator, self.secondooperand)
+        print(result)
+        return result
 
     @staticmethod
     def add(first, second):
@@ -133,8 +168,4 @@ commonexps = {"+":"PLUS", "-":"MINUS", "*":"MULTIPLY", "/":"DIVIDE", "^":"POWER"
 
 if __name__ == "__main__":
     a = Expression("2 ^ 5 ^ 3")
-    print(a)
-    print(a.tokens)
-    print(a.classified_tokens)
-    print(a.organized_tokens)
-    print(a.organized_tokens[0].res())
+    a.organized_tokens[0].res()
