@@ -82,6 +82,7 @@ class Number(Token):
         self.number = number
 
 
+
 class Operation(Number):
     def __init__(self, firstooperand, operator, secondooperand):
         Token.__init__(self, "operation")
@@ -122,7 +123,11 @@ class Operation(Number):
 
     def functionmapper(self, firstoperator, operator, secondooperand):
         mapper = {"+":self.add, "-":self.sub, "*":self.mul, "/":self.div, "^":self.pow}
-        return mapper[operator](firstoperator, secondooperand)
+        if not type(firstoperator) == type(1.1):
+            firstoperator = firstoperator.number
+        if not type(secondooperand) == type(1.1):
+            secondooperand = secondooperand.number
+        return mapper[operator.operator](firstoperator, secondooperand)
 
 commonexps = {"+":"PLUS", "-":"MINUS", "*":"MULTIPLY", "/":"DIVIDE", "^":"POWER"}
 
@@ -132,3 +137,4 @@ if __name__ == "__main__":
     print(a.tokens)
     print(a.classified_tokens)
     print(a.organized_tokens)
+    print(a.organized_tokens[0].res())
