@@ -122,6 +122,9 @@ class Operation(Number):
             self.firstoperand = self.firstoperand.res()
         if type(self.secondooperand) == type(Operation(1,'+', 1)):
             self.secondooperand = self.secondooperand.res()
+
+        print("$%$" * 20)
+        print(self.firstoperand, self.operator, self.secondooperand)
         if not type(self.firstoperand) == type(1.1):
             self.firstoperand = self.firstoperand.number
         if not type(self.secondooperand) == type(1.1):
@@ -130,6 +133,7 @@ class Operation(Number):
         print(self.firstoperand, self.operator, self.secondooperand)
         result = self.functionmapper(self.firstoperand, self.operator, self.secondooperand)
         print(result)
+        print("$%$" * 20)
         return result
 
     @staticmethod
