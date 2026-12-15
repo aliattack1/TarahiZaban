@@ -4,6 +4,10 @@ class Expression:
         self.tokens = self.tokeniser(self.expression)
         self.token_classifier()
         self.token_organizer()
+        print("__" * 20)
+        print(self.organized_tokens[0])
+        self.res = self.organized_tokens[0].res()
+        Operation.counter = 1
 
     def __repr__(self):
         return self.expression + str(self.tokens) + str(self.classified_tokens)
@@ -101,21 +105,27 @@ class Operator(Token):
         self.direction = direction_mapper.get(self.operator)
 
     def __repr__(self):
-        return str(self.operator) + str(self.order) + str(self.direction)
+        return f"(operator: {str(self.operator)} with order: {str(self.order)} with direction: {str(self.direction)})"
 
 class Number(Token):
     def __init__(self, number):
         super().__init__("number")
         self.number = number
+    def __repr__(self):
+        return f"(Number: {str(self.number)})" if self.mode == "number" else None
 
 
 
 class Operation(Number):
+    counter = 1
     def __init__(self, firstooperand, operator, secondooperand):
         Token.__init__(self, "operation")
         self.firstoperand = firstooperand
         self.operator = operator
         self.secondooperand = secondooperand
+
+    def __repr__(self):
+        return f"({self.firstoperand} {self.operator.operator} {self.secondooperand})"
 
     def res(self):
         if type(self.firstoperand) == type(Operation(1,'+', 1)):
@@ -123,17 +133,18 @@ class Operation(Number):
         if type(self.secondooperand) == type(Operation(1,'+', 1)):
             self.secondooperand = self.secondooperand.res()
 
-        print("$%$" * 20)
+        print("__" * 10 + f"{self.counter}" + "__" * 10)
+        Operation.counter += 1
         print(self.firstoperand, self.operator, self.secondooperand)
         if not type(self.firstoperand) == type(1.1):
             self.firstoperand = self.firstoperand.number
         if not type(self.secondooperand) == type(1.1):
             self.secondooperand = self.secondooperand.number
 
-        print(self.firstoperand, self.operator, self.secondooperand)
+        print(self.firstoperand, self.operator.operator, self.secondooperand)
         result = self.functionmapper(self.firstoperand, self.operator, self.secondooperand)
         print(result)
-        print("$%$" * 20)
+        print("__" * 20)
         return result
 
     @staticmethod
@@ -172,4 +183,4 @@ commonexps = {"+":"PLUS", "-":"MINUS", "*":"MULTIPLY", "/":"DIVIDE", "^":"POWER"
 
 if __name__ == "__main__":
     a = Expression("2 ^ 5 ^ 3")
-    a.organized_tokens[0].res()
+    b = Expression("2 * 7 ^ 2 ^ 2 + 1 / 2")
