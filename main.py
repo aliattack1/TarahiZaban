@@ -182,5 +182,6 @@ class Operation(Number):
 commonexps = {"+":"PLUS", "-":"MINUS", "*":"MULTIPLY", "/":"DIVIDE", "^":"POWER"}
 
 if __name__ == "__main__":
-    a = Expression("2 ^ 5 ^ 3")
-    b = Expression("2 * 7 ^ 2 ^ 2 + 1 / 2")
+    # a = Expression("2 ^ 5 ^ 3")
+    # b = Expression("2 * 7 ^ 2 ^ 2 + 1 / 2")
+    exp = Expression(input("Expression: "))
